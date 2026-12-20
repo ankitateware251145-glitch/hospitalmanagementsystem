@@ -1,0 +1,35 @@
+/* CareFlow visual system */
+:root{--ink:#15384b;--muted:#597487;--teal:#087d76;--line:#dbe7ec;--wash:#eff5f8}
+body{background:var(--wash);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+aside{background:linear-gradient(170deg,#102e43,#163e50);box-shadow:3px 0 16px #17394c12}
+aside h2{color:#79e2d2;letter-spacing:-1px}
+nav a{font-weight:550;transition:background .15s}
+nav a.active{background:#286074;box-shadow:inset 3px 0 #73dfcc}
+header{background:#fff;min-height:68px;align-items:center}
+header b{background:#e3f4f0;color:#11675d;padding:8px 14px;border-radius:20px;font-size:13px}
+section{width:100%;padding:38px clamp(18px,3vw,48px)}
+h1{font-size:clamp(30px,3vw,42px);letter-spacing:-1.6px;line-height:1.15;color:#12364a}
+h2,h3{letter-spacing:-.5px}
+p{line-height:1.55}
+.panel,.card{border:1px solid var(--line);box-shadow:0 5px 18px #17394c0b;border-radius:16px}
+.panel{padding:clamp(16px,2vw,26px)}
+.toolbar{padding-bottom:18px;border-bottom:1px solid var(--line);gap:12px}
+button{background:var(--teal);font-weight:600;box-shadow:0 2px 5px #087d7620;transition:filter .15s,transform .15s}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #39a99d;outline-offset:2px}
+input,select{border:1px solid #b9ced9;background:#fff;min-height:42px}
+.toolbar input{min-width:180px;flex:0 1 290px;background:#f7fafb;padding:11px 14px}
+.scroll{border-radius:10px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+thead th{background:#eaf3f6;color:#355c70;padding:13px 14px;white-space:nowrap}
+thead th:first-child{border-radius:8px 0 0 8px}
+thead th:last-child{border-radius:0 8px 8px 0}
+tbody td{padding:16px 14px;color:#27495b;font-size:14px}
+tbody tr:nth-child(even){background:#f5f9fa}
+tbody tr:hover{background:#eaf6f3}
+.actions button{border-radius:7px;padding:8px 12px;box-shadow:none}
+.secondary{background:#e4f0f3;color:#24546a}
+.danger{background:#fce9e9;color:#9f2634}
+.scroll td.actions{background:#f5f9fa}
+dialog{box-shadow:0 15px 60px #102d4240;padding:24px}
+@media(max-width:700px){section{padding:16px}.toolbar{justify-content:flex-start}.toolbar input{flex:1 1 150px;min-width:0}.panel{padding:14px}header{min-height:54px}tbody td{padding:12px 10px}}

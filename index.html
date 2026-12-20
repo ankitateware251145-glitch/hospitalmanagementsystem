@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareFlow Hospital Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --nav: #102d42;
+    --nav-light: #1b465b;
+    --primary: #087f78;
+    --primary-dark: #05645e;
+    --background: #eef4f8;
+    --text: #18384b;
+    --muted: #607b8c;
+    --border: #d5e3eb;
+    --danger: #bd3547;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Vertical sidebar */
+
+aside {
+    width: 245px;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    background: linear-gradient(160deg, var(--nav), var(--nav-light));
+    padding: 22px 15px;
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 7px 24px;
+    border-bottom: 1px solid #ffffff30;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #7ee4d1;
+    color: #123e49;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    color: #89e9da;
+    margin: 0;
+    font-size: 27px;
+}
+
+.brand small {
+    color: #b3cbd7;
+    letter-spacing: 1px;
+    font-size: 9px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+button {
+    border: 0;
+    background: var(--primary);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+button:hover {
+    filter: brightness(.93);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #42b9aa;
+    outline-offset: 2px;
+}
+
+nav button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #d8e8ef;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px;
+}
+
+nav button.active,
+nav button:hover {
+    background: #286278;
+    color: white;
+}
+
+nav button.active {
+    box-shadow: inset 3px 0 #76e2ce;
+}
+
+.nav-icon {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    background: #ffffff15;
+    border-radius: 7px;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+header {
+    min-height: 68px;
+    padding: 15px 30px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin {
+    border-radius: 20px;
+    padding: 8px 14px;
+    background: #d9f2eb;
+    color: #12665a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#content {
+    padding: clamp(18px, 3vw, 38px);
+    max-width: 1550px;
+    margin: auto;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(29px, 3vw, 42px);
+    letter-spacing: -1.5px;
+}
+
+h2, h3 {
+    letter-spacing: -.5px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.hero {
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #12596e, #09887b);
+    color: white;
+    margin-bottom: 24px;
+}
+
+.hero p {
+    color: #d8f5ee;
+    margin-bottom: 0;
+}
+
+.eyebrow {
+    color: #a5f1df;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.cards, .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card, .panel, .ward, .mapbox {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px #15384b0a;
+}
+
+.card {
+    padding: 20px;
+}
+
+.card span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card strong {
+    display: block;
+    color: var(--primary);
+    font-size: 32px;
+    margin-top: 9px;
+}
+
+.panel, .mapbox {
+    padding: 22px;
+    margin: 18px 0;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.secondary {
+    background: #e1edf3;
+    color: #24516a;
+}
+
+.danger {
+    background: #fce6e9;
+    color: #a32839;
+}
+
+.urgent {
+    background: var(--danger);
+}
+
+input, select {
+    font: inherit;
+    border: 1px solid #bcd0dc;
+    padding: 11px 12px;
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    min-width: 0;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+label input, label select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.formgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background: #e6f0f5;
+    color: #355c70;
+    padding: 13px;
+    font-size: 12px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: .5px;
+}
+
+td {
+    padding: 15px 13px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+    background: #f4f8fa;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions button {
+    padding: 7px 10px;
+    margin: 2px;
+    font-size: 13px;
+}
+
+.ward {
+    padding: 18px;
+}
+
+.capacity {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.capacity div {
+    flex: 1;
+    background: #e5f5ef;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 12px;
+    color: #28655a;
+}
+
+.capacity strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+.meter {
+    height: 8px;
+    border-radius: 8px;
+    background: #dce8ee;
+    overflow: hidden;
+}
+
+.meter i {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+}
+
+dialog {
+    width: min(460px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    color: var(--text);
+    box-shadow: 0 15px 50px #102d4240;
+}
+
+dialog::backdrop {
+    background: #102d4277;
+}
+
+.notice {
+    background: #def3e9;
+    color: #21634f;
+    border-radius: 9px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+/* Hospital map */
+
+.floortabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.mapviewport {
+    overflow: auto;
+    background: #eaf2f6;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.mapviewport svg {
+    display: block;
+    width: 100%;
+}
+
+.room {
+    cursor: pointer;
+}
+
+.room:hover rect,
+.room:focus rect {
+    stroke: #087f78;
+    stroke-width: 4;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.route-list li {
+    padding: 7px 0;
+    line-height: 1.5;
+}
+
+@media(max-width: 850px) {
+    aside {
+        width: 175px;
+        padding: 12px 8px;
+    }
+
+    .brand {
+        gap: 6px;
+    }
+
+    .brand h2 {
+        font-size: 19px;
+    }
+
+    .brand small {
+        font-size: 7px;
+    }
+
+    .logo {
+        width: 32px;
+        height: 32px;
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    header {
+        padding: 14px;
+    }
+
+    .panel, .mapbox {
+        padding: 14px;
+    }
+}
+
+@media(max-width: 540px) {
+    .layout {
+        display: block;
+    }
+
+    aside {
+        position: relative;
+        height: auto;
+        width: 100%;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #content {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside>
+    <div class="brand">
+        <div class="logo">✚</div>
+        <div>
+            <h2>CareFlow</h2>
+            <small>HOSPITAL MANAGEMENT</small>
+        </div>
+    </div>
+
+    <nav id="nav"></nav>
+</aside>
+
+<main>
+    <header>
+        <div>CareFlow / <b id="crumb">Dashboard</b></div>
+        <div class="admin">Hospital Admin</div>
+    </header>
+
+    <div id="content"></div>
+</main>
+
+</div>
+
+<dialog id="modal">
+    <form id="editform">
+        <h2 id="modalTitle"></h2>
+        <div id="modalFields"></div>
+        <button type="submit">Save record</button>
+        <button type="button" class="secondary"
+            onclick="document.getElementById('modal').close()">
+            Cancel
+        </button>
+    </form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const esc = value => String(value ?? "").replace(
+    /[&<>"']/g,
+    c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]
+);
+
+function localDate() {
+    const d = new Date();
+
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+}
+
+function localTime() {
+    const d = new Date();
+
+    return new Date(
+        d.getTime() - d.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 16);
+}
+
+/* Hospital record fields */
+
+const fields = {
+    Patients: [
+        "Patient ID", "Name", "Age", "Gender", "Phone"
+    ],
+
+    Doctors: [
+        "Doctor ID", "Name", "Specialty", "Phone"
+    ],
+
+    Appointments: [
+        "Patient", "Doctor", "Appointment time", "Status"
+    ],
+
+    Wards: [
+        "Ward name", "Floor", "Bed capacity", "Occupied beds",
+        "Total service slots", "Slots in use", "Nurses",
+        "Compounders", "Cleaning staff", "Doctors"
+    ],
+
+    Billing: [
+        "Patient", "Laboratory tests", "Laboratory charges",
+        "Equipment used", "Equipment charges", "Bed charges",
+        "Food charges", "Doctor fee", "Other charges",
+        "Test time", "Report issued at", "Status"
+    ],
+
+    "Medical records": [
+        "Patient", "Date", "BP", "Blood sugar",
+        "Checkup", "Medicine", "Medicine taken",
+        "Doctor", "Doctor visit time", "Report issued at"
+    ],
+
+    "Staff assignments": [
+        "Staff ID", "Name", "Role", "Department",
+        "Shift start", "Shift end"
+    ]
+};
+
+/* Sample hospital data */
+
+const initial = {
+    Patients: [
+        ["P001", "Aarav Shah", 32, "Male", "555-0101"],
+        ["P002", "Meera Patel", 28, "Female", "555-0102"],
+        ["P003", "Kabir Rao", 45, "Male", "555-0103"]
+    ],
+
+    Doctors: [
+        ["D001", "Dr. Riya Rao", "Cardiology", "555-0201"],
+        ["D002", "Dr. Dev Mehta", "General medicine", "555-0202"]
+    ],
+
+    Appointments: [
+        [
+            "Aarav Shah",
+            "Dr. Riya Rao",
+            localDate() + "T10:30",
+            "Scheduled"
+        ]
+    ],
+
+    Wards: [
+        ["General ward", "3", 20, 12, 12, 8, 5, 2, 3, 2],
+        ["ICU", "2", 8, 5, 6, 4, 4, 1, 2, 2],
+        ["Emergency", "Ground", 10, 4, 8, 3, 6, 2, 2, 3],
+        ["Ward 3", "3", 12, 4, 8, 3, 3, 1, 2, 1]
+    ],
+
+    Billing: [
+        [
+            "Meera Patel",
+            "CBC ₹250, Blood glucose ₹200",
+            450,
+            "ECG machine",
+            300,
+            1200,
+            250,
+            600,
+            0,
+            localDate() + "T09:00",
+            localDate() + "T11:00",
+            "Paid"
+        ]
+    ],
+
+    "Medical records": [
+        [
+            "Aarav Shah",
+            localDate(),
+            "120/80",
+            95,
+            "Routine checkup",
+            "None",
+            "Not applicable",
+            "Dr. Dev Mehta",
+            localDate() + "T10:30",
+            localDate() + "T11:00"
+        ]
+    ],
+
+    "Staff assignments": [
+        ["D001", "Dr. Riya Rao", "Doctor", "Ward 3", "04:50", "18:09"],
+        ["N001", "Ananya Sen", "Nurse", "ICU", "07:00", "19:00"],
+        ["C001", "Rohan Das", "Compounder", "Pharmacy", "08:00", "17:00"],
+        ["H001", "Leena Roy", "Cleaning staff", "Operation theater 1", "06:00", "14:00"]
+    ],
+
+    admissions: [],
+    attendance: [],
+    alerts: []
+};
+
+let db;
+
+try {
+    db = JSON.parse(localStorage.getItem("careflow-complete")) ||
+        JSON.parse(JSON.stringify(initial));
+} catch {
+    db = JSON.parse(JSON.stringify(initial));
+}
+
+function save() {
+    try {
+        localStorage.setItem(
+            "careflow-complete",
+            JSON.stringify(db)
+        );
+    } catch {
+        alert("Browser storage is unavailable.");
+    }
+}
+
+let page = "Dashboard";
+let modalAction = null;
+
+const pages = [
+    "Dashboard",
+    "Patients",
+    "Doctors",
+    "Appointments",
+    "Wards",
+    "Billing",
+    "Medical records",
+    "Admissions & discharges",
+    "Staff assignments",
+    "Staff attendance",
+    "Hospital map",
+    "Emergency desk"
+];
+
+const icons = [
+    "▦", "♙", "✚", "◷", "▤", "₹",
+    "▣", "⇄", "♧", "✓", "⌖", "!"
+];
+
+function navigate(name) {
+    page = name;
+    render();
+    window.scrollTo(0, 0);
+}
+
+function render() {
+    $("crumb").textContent = page;
+
+    $("nav").innerHTML = pages.map((p, i) => `
+        <button data-page="${esc(p)}"
+            class="${p === page ? "active" : ""}">
+            <span class="nav-icon">${icons[i]}</span>
+            ${esc(p)}
+        </button>
+    `).join("");
+
+    $("nav").querySelectorAll("button").forEach(b => {
+        b.onclick = () => navigate(b.dataset.page);
+    });
+
+    if (page === "Dashboard") return dashboard();
+    if (page === "Hospital map") return hospitalMap();
+    if (page === "Staff attendance") return attendance();
+    if (page === "Admissions & discharges") return admissions();
+    if (page === "Emergency desk") return emergency();
+
+    records();
+}
+
+function card(label, value) {
+    return `
+        <div class="card">
+            <span>${esc(label)}</span>
+            <strong>${esc(value)}</strong>
+        </div>
+    `;
+}
+
+function wardTotal(index) {
+    return db.Wards.reduce(
+        (sum, r) => sum + Number(r[index] || 0),
+        0
+    );
+}
+
+function wardCards() {
+    return `<div class="grid">${db.Wards.map(r => {
+        const capacity = Number(r[2]);
+        const occupied = Number(r[3]);
+        const available = Math.max(0, capacity - occupied);
+
+        const percent = capacity
+            ? Math.min(100, occupied / capacity * 100)
+            : 0;
+
+        return `
+            <article class="ward">
+                <h3>${esc(r[0])}</h3>
+                <p>Floor ${esc(r[1])}</p>
+
+                <div class="capacity">
+                    <div>
+                        Occupied beds
+                        <strong>${occupied}</strong>
+                    </div>
+                    <div>
+                        Available beds
+                        <strong>${available}</strong>
+                    </div>
+                </div>
+
+                <div class="meter">
+                    <i style="width:${percent}%"></i>
+                </div>
+
+                <p>
+                    Service slots in use:
+                    ${esc(r[5])} of ${esc(r[4])}
+                </p>
+
+                <p>
+                    Nurses: ${esc(r[6])}<br>
+                    Compounders: ${esc(r[7])}<br>
+                    Cleaning staff: ${esc(r[8])}<br>
+                    Doctors: ${esc(r[9])}
+                </p>
+            </article>
+        `;
+    }).join("")}</div>`;
+}
+
+/* Dashboard */
+
+function dashboard() {
+    $("content").innerHTML = `
+        <div class="hero">
+            <div class="eyebrow">HOSPITAL OPERATIONS</div>
+            <h1>Hospital dashboard</h1>
+            <p>Overview of patients, staffing and hospital capacity.</p>
+        </div>
+
+        <div class="cards">
+            ${card("Registered patients", db.Patients.length)}
+            ${card("Doctors", db.Doctors.length)}
+            ${card("Occupied beds", wardTotal(3) + " / " + wardTotal(2))}
+            ${card("Available beds", Math.max(0, wardTotal(2) - wardTotal(3)))}
+            ${card("Nurses", wardTotal(6))}
+            ${card("Appointments", db.Appointments.length)}
+        </div>
+
+        <div class="toolbar">
+            <h2>Ward capacity</h2>
+            <button class="urgent" onclick="sendAlert()">
+                Emergency doctor alert
+            </button>
+        </div>
+
+        ${wardCards()}
+
+        <div class="panel">
+            <h2>Quick access</h2>
+
+            <div class="toolbar">
+                <button onclick="navigate('Hospital map')">
+                    Hospital navigator
+                </button>
+
+                <button class="secondary" onclick="navigate('Billing')">
+                    Billing
+                </button>
+
+                <button class="secondary"
+                    onclick="navigate('Admissions & discharges')">
+                    Admissions
+                </button>
+
+                <button class="secondary"
+                    onclick="navigate('Staff attendance')">
+                    Attendance
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+/* Billing */
+
+function billTotal(row) {
+    return [2, 4, 5, 6, 7, 8].reduce(
+        (sum, i) => sum + Number(row[i] || 0),
+        0
+    );
+}
+
+/* Record management */
+
+function records() {
+    $("content").innerHTML = `
+        <h1>${esc(page)}</h1>
+        <p>Manage hospital ${esc(page.toLowerCase())}.</p>
+
+        <div class="panel">
+            <div class="toolbar">
+                <input id="search"
+                    placeholder="Search records"
+                    aria-label="Search records">
+
+                <button onclick="openEditor(-1)">
+                    + Add record
+                </button>
+            </div>
+
+            <div id="recordTable" class="scroll"></div>
+        </div>
+    `;
+
+    $("search").oninput = drawTable;
+    drawTable();
+}
+
+function drawTable() {
+    const q = $("search").value.toLowerCase();
+
+    const rows = db[page]
+        .map((row, i) => ({row, i}))
+        .filter(x => x.row.join(" ").toLowerCase().includes(q));
+
+    $("recordTable").innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    ${fields[page].map(f => `
+                        <th>${esc(f)}</th>
+                    `).join("")}
+
+                    ${page === "Billing" ? "<th>Total</th>" : ""}
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${rows.map(({row, i}) => `
+                    <tr>
+                        ${row.map(v => `<td>${esc(v)}</td>`).join("")}
+
+                        ${page === "Billing"
+                            ? `<td>₹${billTotal(row).toFixed(2)}</td>`
+                            : ""}
+
+                        <td class="actions">
+                            <button class="secondary"
+                                onclick="openEditor(${i})">
+                                Edit
+                            </button>
+
+                            <button class="danger"
+                                onclick="deleteRecord(${i})">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+
+        ${rows.length ? "" : "<p>No matching records found.</p>"}
+    `;
+}
+
+function optionsFor(field) {
+    if (field === "Gender") {
+        return ["Female", "Male", "Other"];
+    }
+
+    if (field === "Status") {
+        return page === "Billing"
+            ? ["Unpaid", "Paid"]
+            : ["Scheduled", "Completed", "Cancelled"];
+    }
+
+    if (field === "Medicine taken") {
+        return ["Yes", "No", "Not applicable"];
+    }
+
+    if (field === "Patient") {
+        return db.Patients.map(r => r[1]);
+    }
+
+    if (field === "Doctor") {
+        return db.Doctors.map(r => r[1]);
+    }
+
+    return null;
+}
+
+function fieldType(field) {
+    const numeric = [
+        "Age", "Bed capacity", "Occupied beds",
+        "Total service slots", "Slots in use",
+        "Nurses", "Compounders", "Cleaning staff",
+        "Doctors", "Laboratory charges", "Equipment charges",
+        "Bed charges", "Food charges", "Doctor fee",
+        "Other charges", "Blood sugar"
+    ];
+
+    if (numeric.includes(field)) return "number";
+    if (field === "Date") return "date";
+
+    if (["Shift start", "Shift end"].includes(field)) {
+        return "time";
+    }
+
+    if (
+        field.toLowerCase().includes("time") ||
+        field === "Report issued at"
+    ) {
+        return "datetime-local";
+    }
+
+    return "text";
+}
+
+function openEditor(i) {
+    const currentPage = page;
+    const row = i < 0 ? [] : db[page][i];
+
+    $("modalTitle").textContent =
+        (i < 0 ? "Add " : "Edit ") + page.toLowerCase();
+
+    $("modalFields").innerHTML = fields[page].map((f, j) => {
+        const value = row[j] ?? "";
+        const opts = optionsFor(f);
+        const type = fieldType(f);
+
+        if (opts) {
+            return `
+                <label>${esc(f)}
+                    <select name="f${j}" required>
+                        ${opts.map(o => `
+                            <option value="${esc(o)}"
+                                ${String(value) === String(o) ? "selected" : ""}>
+                                ${esc(o)}
+                            </option>
+                        `).join("")}
+                    </select>
+                </label>
+            `;
+        }
+
+        return `
+            <label>${esc(f)}
+                <input name="f${j}"
+                    type="${type}"
+                    value="${esc(value)}"
+                    ${type === "number" ? 'min="0" step="any"' : ""}
+                    required>
+            </label>
+        `;
+    }).join("");
+
+    modalAction = form => {
+        const data = new FormData(form);
+
+        const newRow = fields[currentPage].map((_, j) =>
+            String(data.get("f" + j) ?? "").trim()
+        );
+
+        if (
+            currentPage === "Wards" &&
+            (
+                Number(newRow[3]) > Number(newRow[2]) ||
+                Number(newRow[5]) > Number(newRow[4])
+            )
+        ) {
+            alert("Occupancy cannot exceed ward capacity.");
+            return false;
+        }
+
+        if (
+            ["Patients", "Doctors", "Staff assignments"].includes(currentPage) &&
+            db[currentPage].some(
+                (r, n) => n !== i && r[0] === newRow[0]
+            )
+        ) {
+            alert("This ID already exists.");
+            return false;
+        }
+
+        if (i < 0) {
+            db[currentPage].push(newRow);
+        } else {
+            db[currentPage][i] = newRow;
+        }
+
+        save();
+        render();
+        return true;
+    };
+
+    $("modal").showModal();
+}
+
+$("editform").onsubmit = e => {
+    e.preventDefault();
+
+    if (modalAction && modalAction(e.target)) {
+        $("modal").close();
+    }
+};
+
+function deleteRecord(i) {
+    if (confirm("Delete this record?")) {
+        db[page].splice(i, 1);
+        save();
+        render();
+    }
+}
+
+/* Admissions and discharges */
+
+function admissions() {
+    const active = db.admissions.filter(a => !a.discharge);
+
+    $("content").innerHTML = `
+        <h1>Admissions & discharges</h1>
+        <p>Manage inpatient stays and bed assignments.</p>
+
+        <div class="cards">
+            ${card("Current admissions", active.length)}
+            ${card("Discharged patients", db.admissions.length - active.length)}
+        </div>
+
+        <div class="panel">
+            <h2>Admit a patient</h2>
+
+            <form id="admitForm" class="formgrid">
+                <label>Patient
+                    <select id="adPatient" required>
+                        <option value="">Select patient</option>
+
+                        ${db.Patients.map(r => `
+                            <option>${esc(r[1])}</option>
+                        `).join("")}
+                    </select>
+                </label>
+
+                <label>Ward
+                    <select id="adWard" required>
+                        ${db.Wards.map(r => `
+                            <option>${esc(r[0])}</option>
+                        `).join("")}
+                    </select>
+                </label>
+
+                <label>Bed number
+                    <input id="adBed"
+                        type="number" min="1" step="1" required>
+                </label>
+
+                <label>Admission time
+                    <input id="adTime"
+                        type="datetime-local"
+                        value="${localTime()}" required>
+                </label>
+
+                <button>Record admission</button>
+            </form>
+
+            <p id="adMessage" role="status"></p>
+        </div>
+
+        <h2>Inpatient register</h2>
+
+        <div class="panel scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th><th>Ward</th>
+                        <th>Bed</th><th>Admitted</th>
+                        <th>Discharged</th><th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${db.admissions.map((a, i) => `
+                        <tr>
+                            <td>${esc(a.patient)}</td>
+                            <td>${esc(a.ward)}</td>
+                            <td>${esc(a.bed)}</td>
+                            <td>${esc(a.admit)}</td>
+                            <td>${esc(a.discharge || "Currently admitted")}</td>
+                            <td>${a.discharge
+                                ? "Completed"
+                                : `<button class="secondary"
+                                    onclick="discharge(${i})">
+                                    Discharge
+                                </button>`}
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+
+            ${db.admissions.length ? "" : "<p>No admissions recorded.</p>"}
+        </div>
+    `;
+
+    $("admitForm").onsubmit = e => {
+        e.preventDefault();
+
+        const patient = $("adPatient").value;
+        const ward = $("adWard").value;
+        const bed = Number($("adBed").value);
+        const admit = $("adTime").value;
+
+        const w = db.Wards.find(r => r[0] === ward);
+
+        if (
+            !w ||
+            bed > Number(w[2]) ||
+            Number(w[3]) >= Number(w[2])
+        ) {
+            $("adMessage").textContent = "No suitable bed is available.";
+            return;
+        }
+
+        if (active.some(a =>
+            a.patient === patient ||
+            (a.ward === ward && a.bed === bed)
+        )) {
+            $("adMessage").textContent =
+                "Patient or bed already has an active admission.";
+            return;
+        }
+
+        db.admissions.unshift({
+            patient,
+            ward,
+            bed,
+            admit,
+            discharge: ""
+        });
+
+        w[3] = Number(w[3]) + 1;
+
+        save();
+        admissions();
+
+        $("adMessage").textContent = "Admission recorded.";
+    };
+}
+
+function discharge(i) {
+    const a = db.admissions[i];
+
+    $("modalTitle").textContent = "Discharge " + a.patient;
+
+    $("modalFields").innerHTML = `
+        <label>Discharge time
+            <input name="time"
+                type="datetime-local"
+                min="${esc(a.admit)}"
+                value="${localTime()}" required>
+        </label>
+    `;
+
+    modalAction = form => {
+        const time = new FormData(form).get("time");
+
+        if (time < a.admit) return false;
+
+        a.discharge = time;
+
+        const w = db.Wards.find(r => r[0] === a.ward);
+
+        if (w) {
+            w[3] = Math.max(0, Number(w[3]) - 1);
+        }
+
+        save();
+        render();
+        return true;
+    };
+
+    $("modal").showModal();
+}
+
+/* Staff attendance */
+
+function attendance() {
+    $("content").innerHTML = `
+        <h1>Staff attendance</h1>
+        <p>Daily staff check-in and check-out register.</p>
+
+        <div class="panel">
+            <label>Staff member
+                <select id="staffSelect">
+                    ${db["Staff assignments"].map(r => `
+                        <option value="${esc(r[0])}">
+                            ${esc(r[0] + " — " + r[1] + " · " + r[2])}
+                        </option>
+                    `).join("")}
+                </select>
+            </label>
+
+            <button onclick="markAttendance(false)">Check in</button>
+
+            <button class="secondary"
+                onclick="markAttendance(true)">
+                Check out
+            </button>
+
+            <p id="attendanceMessage" role="status"></p>
+        </div>
+
+        <h2>Attendance register</h2>
+
+        <div class="panel scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th><th>Staff ID</th><th>Name</th>
+                        <th>Check-in</th><th>Check-out</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${db.attendance.map(r => `
+                        <tr>
+                            ${r.map(v => `<td>${esc(v || "—")}</td>`).join("")}
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function markAttendance(out) {
+    const id = $("staffSelect").value;
+
+    const staff = db["Staff assignments"].find(r => r[0] === id);
+
+    const date = localDate();
+    const time = new Date().toLocaleTimeString();
+
+    const record = db.attendance.find(
+        r => r[0] === date && r[1] === id
+    );
+
+    if (!staff) return;
+
+    if (out) {
+        if (!record || record[4]) {
+            $("attendanceMessage").textContent =
+                "No active check-in for today.";
+            return;
+        }
+
+        record[4] = time;
+    } else {
+        if (record) {
+            $("attendanceMessage").textContent =
+                "Attendance already recorded today.";
+            return;
+        }
+
+        db.attendance.unshift([date, id, staff[1], time, ""]);
+    }
+
+    save();
+    attendance();
+
+    $("staffSelect").value = id;
+
+    $("attendanceMessage").textContent =
+        out ? "Check-out recorded." : "Check-in recorded.";
+}
+
+/* Emergency desk */
+
+function emergency() {
+    $("content").innerHTML = `
+        <h1>Emergency desk</h1>
+        <p>Simulated emergency doctor notification.</p>
+
+        <div class="panel">
+            <label>Select doctor
+                <select id="emDoctor">
+                    ${db.Doctors.map(r => `
+                        <option>${esc(r[1])}</option>
+                    `).join("")}
+                </select>
+            </label>
+
+            <button class="urgent" onclick="sendAlert()">
+                Alert doctor to reception
+            </button>
+        </div>
+
+        <h2>Alert history</h2>
+
+        <div class="panel">
+            ${db.alerts.length
+                ? db.alerts.map(a => `<p>${esc(a)}</p>`).join("")
+                : "<p>No alerts recorded.</p>"}
+        </div>
+    `;
+}
+
+function sendAlert() {
+    const name = $("emDoctor")?.value || db.Doctors[0]?.[1];
+
+    if (!name) {
+        alert("No doctor is available in the register.");
+        return;
+    }
+
+    const message = new Date().toLocaleString() +
+        " — " + name +
+        " notified to attend reception (simulation).";
+
+    db.alerts.unshift(message);
+
+    save();
+    alert(message);
+    render();
+}
+
+/* ===================================================
+   HOSPITAL NAVIGATOR
+
+   Ground floor: 8 sections
+   First floor: 8 sections
+   Second floor: 10 sections
+   Third floor: 10 sections
+
+   Branching corridors with a second connecting passage
+   =================================================== */
+
+const plans = {
+    Ground: [
+        ["Reception", "service"],
+        ["Registration", "service"],
+        ["Pharmacy", "service"],
+        ["Emergency department", "emergency"],
+
+        ["Main entrance", "access"],
+        ["Billing counter", "service"],
+        ["Public lift", "access"],
+        ["Emergency entrance", "emergency"]
+    ],
+
+    "1": [
+        ["Cardiology", "clinical"],
+        ["Neurology", "clinical"],
+        ["Orthopedics", "clinical"],
+        ["Radiology", "diagnostic"],
+
+        ["Consultation rooms", "clinical"],
+        ["Blood collection", "diagnostic"],
+        ["Public lift 1", "access"],
+        ["MRI / CT suite", "diagnostic"]
+    ],
+
+    "2": [
+        ["ICU", "emergency"],
+        ["Operation theater 1", "clinical"],
+        ["Operation theater 2", "clinical"],
+        ["Recovery room", "clinical"],
+        ["High dependency unit", "clinical"],
+
+        ["Nursing station", "service"],
+        ["Sterile supplies", "service"],
+        ["Public lift 2", "access"],
+        ["Equipment room", "service"],
+        ["Anesthesia room", "clinical"]
+    ],
+
+    "3": [
+        ["General ward", "clinical"],
+        ["Ward 3", "clinical"],
+        ["Maternity ward", "clinical"],
+        ["Pediatric ward", "clinical"],
+        ["Private rooms", "clinical"],
+
+        ["Nursing station 3", "service"],
+        ["Delivery room", "clinical"],
+        ["Public lift 3", "access"],
+        ["Neonatal unit", "clinical"],
+        ["Patient lounge", "service"]
+    ]
+};
+
+const floorNames = ["Ground", "1", "2", "3"];
+
+const mapNodes = {};
+const mapEdges = {};
+const places = [];
+const floorRooms = {};
+
+const mapColors = {
+    clinical: "#dcecfb",
+    diagnostic: "#e9ddfa",
+    emergency: "#ffd9d4",
+    service: "#fff0cc",
+    access: "#d5f2e4"
+};
+
+function addNode(id, floor, x, y, type = "path") {
+    mapNodes[id] = {floor, x, y, type};
+    mapEdges[id] = [];
+}
+
+function connect(a, b, cost) {
+    if (!mapNodes[a] || !mapNodes[b]) return;
+
+    const distance = cost ?? Math.hypot(
+        mapNodes[a].x - mapNodes[b].x,
+        mapNodes[a].y - mapNodes[b].y
+    );
+
+    mapEdges[a].push({
+        node: b,
+        cost: Math.max(1, distance)
+    });
+
+    mapEdges[b].push({
+        node: a,
+        cost: Math.max(1, distance)
+    });
+}
+
+function floorOf(name) {
+    return mapNodes[name]?.floor || "Ground";
+}
+
+function floorLabel(floor) {
+    return floor === "Ground"
+        ? "Ground floor"
+        : "Floor " + floor;
+}
+
+/* Build branching hospital corridors */
+
+floorNames.forEach(floor => {
+    const prefix = "F" + floor + "-";
+
+    const columns = plans[floor].length / 2;
+
+    const roomW = columns === 5 ? 170 : 220;
+    const roomH = 95;
+
+    const centers = columns === 5
+        ? [120, 320, 520, 720, 920]
+        : [145, 395, 645, 895];
+
+    const spineY = columns === 5
+        ? [200, 225, 195, 225, 200]
+        : [205, 225, 190, 220];
+
+    floorRooms[floor] = [];
+
+    /*
+       Main corridor with bends.
+       Each junction connects to individual room entrances.
+    */
+
+    centers.forEach((x, i) => {
+        const junction = prefix + "J" + i;
+
+        addNode(junction, floor, x, spineY[i]);
+
+        if (i > 0) {
+            const midX = (centers[i - 1] + x) / 2;
+
+            const a = prefix + "BendA" + i;
+            const b = prefix + "BendB" + i;
+
+            addNode(a, floor, midX, spineY[i - 1]);
+            addNode(b, floor, midX, spineY[i]);
+
+            connect(prefix + "J" + (i - 1), a);
+            connect(a, b);
+            connect(b, junction);
+        }
+    });
+
+    /* Position departments */
+
+    plans[floor].forEach(([name, category], index) => {
+        const top = index < columns;
+        const col = index % columns;
+
+        const cx = centers[col];
+        const x = cx - roomW / 2;
+
+        const y = top
+            ? [30, 45, 25, 40, 30][col]
+            : [300, 305, 295, 310, 300][col];
+
+        const doorY = top ? y + roomH : y;
+        const door = prefix + "Door" + index;
+
+        addNode(
+            name,
+            floor,
+            cx,
+            y + roomH / 2,
+            "room"
+        );
+
+        addNode(door, floor, cx, doorY);
+
+        mapNodes[name].category = category;
+
+        mapNodes[name].rect = {
+            x,
+            y,
+            w: roomW,
+            h: roomH
+        };
+
+        mapNodes[name].door = door;
+
+        connect(name, door);
+        connect(door, prefix + "J" + col);
+
+        places.push(name);
+        floorRooms[floor].push(name);
+    });
+
+    /*
+       Second connecting passage.
+       It provides another route between the wings.
+    */
+
+    const branchY = 280;
+
+    const branch = centers.map((x, i) => {
+        const id = prefix + "Branch" + i;
+
+        addNode(id, floor, x, branchY);
+
+        return id;
+    });
+
+    connect(prefix + "J0", branch[0]);
+
+    for (let i = 1; i < branch.length; i++) {
+        connect(branch[i - 1], branch[i]);
+    }
+
+    connect(
+        branch[branch.length - 1],
+        prefix + "J" + (columns - 1)
+    );
+});
+
+/* Connect lifts between floors */
+
+connect("Public lift", "Public lift 1", 180);
+connect("Public lift 1", "Public lift 2", 180);
+connect("Public lift 2", "Public lift 3", 180);
+
+/*
+   Emergency entrance has a direct connection
+   to the emergency department's corridor junction.
+*/
+
+connect("F Ground", "Emergency department", 1);
+
+/* Shortest connected route */
+
+function findRoute(start, end) {
+    if (!mapNodes[start] || !mapNodes[end]) return [];
+
+    const distances = {[start]: 0};
+    const previous = {};
+    const visited = new Set();
+    const queue = [start];
+
+    while (queue.length) {
+        queue.sort(
+            (a, b) => distances[a] - distances[b]
+        );
+
+        const current = queue.shift();
+
+        if (visited.has(current)) continue;
+
+        visited.add(current);
+
+        if (current === end) break;
+
+        for (const edge of mapEdges[current] || []) {
+            const nextDistance =
+                distances[current] + edge.cost;
+
+            if (
+                nextDistance <
+                (distances[edge.node] ?? Infinity)
+            ) {
+                distances[edge.node] = nextDistance;
+
+                previous[edge.node] = current;
+
+                queue.push(edge.node);
+            }
+        }
+    }
+
+    if (distances[end] === undefined) return [];
+
+    const path = [];
+    let current = end;
+
+    while (current !== undefined) {
+        path.unshift(current);
+        current = previous[current];
+    }
+
+    return path;
+}
+
+/* Navigator state */
+
+let mapFloor = "Ground";
+let mapFrom = "Main entrance";
+let mapTo = "ICU";
+let mapPath = [];
+let mapZoom = 100;
+
+/* Navigator interface */
+
+function hospitalMap() {
+    const options = places.map(name => `
+        <option value="${esc(name)}">
+            ${esc(name)} — ${floorLabel(floorOf(name))}
+        </option>
+    `).join("");
+
+    $("content").innerHTML = `
+        <div class="hero">
+            <div class="eyebrow">HOSPITAL WAYFINDING</div>
+            <h1>Hospital navigator</h1>
+
+            <p>
+                Explore hospital departments and find
+                walking directions across all floors.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h2>Find your way</h2>
+
+            <div class="formgrid">
+                <label>Starting location
+                    <select id="mapFrom">${options}</select>
+                </label>
+
+                <label>Destination
+                    <select id="mapTo">${options}</select>
+                </label>
+
+                <button id="findRoute">Get directions</button>
+
+                <button class="secondary" id="swapRoute">
+                    Swap locations
+                </button>
+            </div>
+        </div>
+
+        <div class="mapbox">
+            <div class="toolbar">
+                <h2>Hospital floor plan</h2>
+
+                <div>
+                    <button class="secondary" id="zoomOut"
+                        aria-label="Zoom out">−</button>
+
+                    <button class="secondary" id="zoomIn"
+                        aria-label="Zoom in">+</button>
+
+                    <button class="secondary" id="zoomFit">
+                        Fit
+                    </button>
+                </div>
+            </div>
+
+            <div id="floorTabs" class="floortabs"></div>
+
+            <div class="mapviewport">
+                <div id="floorPlan"></div>
+            </div>
+
+            <div class="legend">
+                <span style="color:#3475ad">■ Clinical</span>
+                <span style="color:#7954a6">■ Diagnostics</span>
+                <span style="color:#b73f37">■ Emergency</span>
+                <span style="color:#9b701b">■ Services</span>
+                <span style="color:#22815d">■ Access</span>
+                <span style="color:#087f78">━ Walking route</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Walking directions</h2>
+            <div id="routeSteps" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Department directory</h2>
+            <div id="directory"></div>
+        </div>
+
+        <p>
+            Illustrative hospital layout. Select any department
+            to navigate to it.
+        </p>
+    `;
+
+    $("mapFrom").value = mapFrom;
+    $("mapTo").value = mapTo;
+
+    $("findRoute").onclick = updateRoute;
+
+    $("swapRoute").onclick = () => {
+        const previous = $("mapFrom").value;
+
+        $("mapFrom").value = $("mapTo").value;
+        $("mapTo").value = previous;
+
+        updateRoute();
+    };
+
+    function zoom(value) {
+        mapZoom = Math.max(
+            100,
+            Math.min(250, value)
+        );
+
+        $("floorPlan").style.width = mapZoom + "%";
+    }
+
+    $("zoomIn").onclick = () => zoom(mapZoom + 25);
+    $("zoomOut").onclick = () => zoom(mapZoom - 25);
+    $("zoomFit").onclick = () => zoom(100);
+
+    $("directory").innerHTML = floorNames.map(floor => `
+        <h3>${floorLabel(floor)}</h3>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+            ${floorRooms[floor].map(name => `
+                <button class="secondary directoryRoom"
+                    data-room="${esc(name)}">
+                    ${esc(name)}
+                </button>
+            `).join("")}
+        </div>
+    `).join("");
+
+    document.querySelectorAll(".directoryRoom").forEach(button => {
+        button.onclick = () => {
+            $("mapTo").value = button.dataset.room;
+
+            updateRoute();
+
+            mapFloor = floorOf(button.dataset.room);
+
+            drawFloor();
+
+            $("floorPlan").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        };
+    });
+
+    mapZoom = 100;
+
+    updateRoute();
+}
+
+/* Generate directions */
+
+function updateRoute() {
+    mapFrom = $("mapFrom").value;
+    mapTo = $("mapTo").value;
+
+    mapPath = findRoute(mapFrom, mapTo);
+    mapFloor = floorOf(mapFrom);
+
+    drawFloor();
+
+    if (!mapPath.length) {
+        $("routeSteps").innerHTML =
+            "<p>No connected route is available.</p>";
+
+        return;
+    }
+
+    if (mapFrom === mapTo) {
+        $("routeSteps").innerHTML = `
+            <div class="notice">
+                You are already at ${esc(mapTo)}.
+            </div>
+        `;
+
+        return;
+    }
+
+    const steps = [
+        "Start at " + mapFrom + " on " +
+        floorLabel(floorOf(mapFrom)) + "."
+    ];
+
+    let previousFloor = floorOf(mapFrom);
+
+    for (let i = 1; i < mapPath.length; i++) {
+        const node = mapNodes[mapPath[i]];
+
+        if (node.floor !== previousFloor) {
+            steps.push(
+                "Take the public lift to " +
+                floorLabel(node.floor) + "."
+            );
+
+            previousFloor = node.floor;
+        }
+    }
+
+    steps.push(
+        "Follow the highlighted corridor to " + mapTo + "."
+    );
+
+    steps.push(
+        "You have reached " + mapTo + "."
+    );
+
+    $("routeSteps").innerHTML = `
+        <p>
+            <b>${esc(mapFrom)}</b>
+            &nbsp; → &nbsp;
+            <b>${esc(mapTo)}</b>
+        </p>
+
+        <ol class="route-list">
+            ${steps.map(step => `
+                <li>${esc(step)}</li>
+            `).join("")}
+        </ol>
+
+        <div class="notice">
+            The green line shows your walking route.
+            Select a floor tab to view another part
+            of the journey.
+        </div>
+    `;
+}
+
+/* Draw the top-down hospital floor plan */
+
+function drawFloor() {
+    $("floorTabs").innerHTML = floorNames.map(floor => `
+        <button
+            data-floor="${floor}"
+            class="${floor === mapFloor ? "" : "secondary"}">
+            ${floorLabel(floor)}
+        </button>
+    `).join("");
+
+    $("floorTabs").querySelectorAll("button").forEach(button => {
+        button.onclick = () => {
+            mapFloor = button.dataset.floor;
+            drawFloor();
+        };
+    });
+
+    let svg = `
+        <svg viewBox="0 0 1040 445"
+            xmlns="http://www.w3.org/2000/svg"
+            style="width:100%;min-width:640px;display:block"
+            aria-label="Hospital floor plan">
+
+            <defs>
+                <pattern id="hospitalGrid"
+                    width="20"
+                    height="20"
+                    patternUnits="userSpaceOnUse">
+
+                    <path d="M20 0 H0 V20"
+                        fill="none"
+                        stroke="#d6e4ea"
+                        stroke-width="1"/>
+                </pattern>
+            </defs>
+
+            <rect
+                x="8" y="8"
+                width="1024" height="400"
+                rx="15"
+                fill="#edf5f8"
+                stroke="#294e61"
+                stroke-width="3"/>
+
+            <rect
+                x="15" y="15"
+                width="1010" height="385"
+                fill="url(#hospitalGrid)"/>
+    `;
+
+    /*
+       Draw corridor paths from the connected map graph.
+       Room interiors are drawn separately.
+    */
+
+    const drawn = new Set();
+
+    Object.keys(mapNodes).forEach(id => {
+        const a = mapNodes[id];
+
+        if (a.floor !== mapFloor) return;
+        if (a.type === "room") return;
+
+        (mapEdges[id] || []).forEach(edge => {
+            const b = mapNodes[edge.node];
+
+            if (!b) return;
+            if (b.floor !== mapFloor) return;
+            if (b.type === "room") return;
+
+            const key = [id, edge.node]
+                .sort()
+                .join("|");
+
+            if (drawn.has(key)) return;
+
+            drawn.add(key);
+
+            svg += `
+                <line
+                    x1="${a.x}"
+                    y1="${a.y}"
+                    x2="${b.x}"
+                    y2="${b.y}"
+                    stroke="#b3ced9"
+                    stroke-width="22"
+                    stroke-linecap="round"/>
+
+                <line
+                    x1="${a.x}"
+                    y1="${a.y}"
+                    x2="${b.x}"
+                    y2="${b.y}"
+                    stroke="#d6e8ee"
+                    stroke-width="16"
+                    stroke-linecap="round"/>
+            `;
+        });
+    });
+
+    /* Draw hospital departments */
+
+    floorRooms[mapFloor].forEach(name => {
+        const node = mapNodes[name];
+
+        const {x, y, w, h} = node.rect;
+
+        const selected = mapPath.includes(name);
+
+        const words = name.split(" ");
+        const lines = [];
+
+        let line = "";
+
+        words.forEach(word => {
+            if (
+                line &&
+                (line + " " + word).length > 19
+            ) {
+                lines.push(line);
+                line = word;
+            } else {
+                line = (line + " " + word).trim();
+            }
+        });
+
+        if (line) lines.push(line);
+
+        svg += `
+            <g class="room"
+                data-room="${esc(name)}"
+                role="button"
+                tabindex="0"
+                aria-label="Navigate to ${esc(name)}">
+
+                <rect
+                    x="${x}"
+                    y="${y}"
+                    width="${w}"
+                    height="${h}"
+                    rx="8"
+                    fill="${mapColors[node.category]}"
+                    stroke="${selected ? "#087f78" : "#537789"}"
+                    stroke-width="${selected ? 4 : 2.5}"/>
+
+                ${lines.map((text, i) => `
+                    <text
+                        x="${x + w / 2}"
+                        y="${y + h / 2 +
+                            (i - (lines.length - 1) / 2) * 19 + 5}"
+                        text-anchor="middle"
+                        font-size="16"
+                        font-weight="600"
+                        fill="#18384b">
+                        ${esc(text)}
+                    </text>
+                `).join("")}
+            </g>
+        `;
+    });
+
+    /* Draw selected walking route */
+
+    let points = [];
+
+    function drawRouteSegment() {
+        if (points.length > 1) {
+            const coordinates = points
+                .map(p => p.join(","))
+                .join(" ");
+
+            svg += `
+                <polyline
+                    points="${coordinates}"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    pointer-events="none"/>
+
+                <polyline
+                    points="${coordinates}"
+                    fill="none"
+                    stroke="#087f78"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-dasharray="10 5"
+                    pointer-events="none"/>
+            `;
+        }
+
+        points = [];
+    }
+
+    mapPath.forEach(name => {
+        const node = mapNodes[name];
+
+        if (!node || node.floor !== mapFloor) {
+            drawRouteSegment();
+            return;
+        }
+
+        points.push([node.x, node.y]);
+    });
+
+    drawRouteSegment();
+
+    /* Start and destination markers */
+
+    [mapFrom, mapTo].forEach((name, index) => {
+        const node = mapNodes[name];
+
+        if (!node || node.floor !== mapFloor) return;
+        if (!node.rect) return;
+
+        svg += `
+            <circle
+                cx="${node.rect.x + 14}"
+                cy="${node.rect.y + 14}"
+                r="8"
+                fill="${index === 0 ? "#d99a26" : "#087f78"}"
+                stroke="white"
+                stroke-width="2"
+                pointer-events="none"/>
+        `;
+    });
+
+    /* Floor label */
+
+    svg += `
+        <text
+            x="18" y="434"
+            font-size="17"
+            font-weight="700"
+            fill="#294e61">
+            ${floorLabel(mapFloor)}
+        </text>
+
+        <text
+            x="1020" y="434"
+            text-anchor="end"
+            font-size="13"
+            fill="#597487">
+            Select a department to navigate
+        </text>
+
+        </svg>
+    `;
+
+    $("floorPlan").innerHTML = svg;
+
+    $("floorPlan").style.width = mapZoom + "%";
+
+    /* Click a room to select a destination */
+
+    $("floorPlan").querySelectorAll(".room").forEach(room => {
+        const selectRoom = () => {
+            $("mapTo").value = room.dataset.room;
+
+            updateRoute();
+
+            mapFloor = floorOf(room.dataset.room);
+
+            drawFloor();
+        };
+
+        room.onclick = selectRoom;
+
+        room.onkeydown = event => {
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+                event.preventDefault();
+                selectRoom();
+            }
+        };
+    });
+}
+
+/* Start the website */
+
+render();
+
+</script>
+
+</body>
+</html>
